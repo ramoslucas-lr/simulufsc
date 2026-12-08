@@ -2,6 +2,7 @@
   "name": "cagrufsc",
   "version": "0.1.0",
   "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "description": "Simulador de grade horária da UFSC — aplicação web clean-room de alta performance.",
   "scripts": {

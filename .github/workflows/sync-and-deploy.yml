@@ -1,11 +1,11 @@
-name: Sync CAGR & Deploy to Cloudflare Pages
+name: Sync CAGR & Deploy to GitHub Pages
 
 on:
   push:
     branches:
       - main
   schedule:
-    # Sincroniza turmas 2x/dia (07:00 e 19:00 BRT) sem expor o código-fonte
+    # Sincroniza turmas 2x/dia (07:00 e 19:00 BRT)
     - cron: '0 10,22 * * *'
   workflow_dispatch:
     inputs:
@@ -19,17 +19,26 @@ on:
         required: false
         default: false
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - name: Checkout private repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
+        with:
+          version: 12.26.0
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -38,7 +47,7 @@ jobs:
           cache: 'pnpm'
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile --dangerously-allow-all-builds
+        run: pnpm install --frozen-lockfile
 
       - name: Sync CAGR schedules (scheduled or manual)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -55,6 +64,13 @@ jobs:
       - name: Run automated tests & typecheck
         run: pnpm test && pnpm typecheck
 
+      - name: Configure base path for project site
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          repo="${GITHUB_REPOSITORY#*/}"
+          echo "SITE_URL=https://${owner}.github.io" >> "$GITHUB_ENV"
+          echo "BASE_PATH=/${repo}" >> "$GITHUB_ENV"
+
       - name: Build static bundle
         env:
           PUBLIC_ADSENSE_CLIENT: ${{ secrets.PUBLIC_ADSENSE_CLIENT }}
@@ -62,9 +78,21 @@ jobs:
           PUBLIC_ADSENSE_SLOT_RECTANGLE: ${{ secrets.PUBLIC_ADSENSE_SLOT_RECTANGLE }}
         run: pnpm build
 
-      - name: Deploy dist/ to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=cagrufsc
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

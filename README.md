@@ -1,6 +1,6 @@
 # cagrufsc
 
-Simulador e combinador de grades horárias para a UFSC, proprietário e desenvolvido em clean-room com foco em baixa latência (Web Worker + bitmask de 84 bits) e zero sobrecarga nos servidores da universidade.
+Simulador e combinador de grades horárias para a UFSC, escrito do zero (clean-room) com foco em baixa latência (Web Worker + bitmask de 84 bits) e zero sobrecarga nos servidores da universidade.
 
 > **Aviso de independência:** o `cagrufsc` é independente, sem vínculo com a UFSC, e **não efetiva matrícula oficial**.
 
@@ -31,4 +31,16 @@ pnpm collect --semester 20271 --campus FLO,JOI,CBS,ARA,BLN
 pnpm collect:curricula   # Requer pdftotext (poppler-utils)
 ```
 
-Consulte [DEPLOY.md](./DEPLOY.md) para hospedagem gratuita em repositório privado na Cloudflare Pages.
+Site publicado em **https://ramoslucas-lr.github.io/cagrufsc/** via GitHub Pages. Consulte [DEPLOY.md](./DEPLOY.md) para detalhes do deploy.
+
+## Licença
+
+O código-fonte é público sob a [PolyForm Noncommercial 1.0.0](./LICENSE): você pode ler, estudar, executar, modificar e usar para fins pessoais, educacionais e outros **não comerciais**. **Uso comercial** (por exemplo, publicar uma cópia ou derivado com anúncios ou venda) **não é permitido** sem autorização do autor. Esta não é uma licença "open source" no sentido da OSI.
+
+Contribuições (pull requests) são bem-vindas e são licenciadas sob os mesmos termos.
+
+## Independência e origem
+
+- O `cagrufsc` é uma ferramenta independente, sem vínculo com a UFSC, e não efetiva matrícula.
+- Todo o código foi escrito do zero (clean-room). Nenhum código, schema ou ativo visual de outros simuladores de grade foi copiado ou reaproveitado.
+- Os dados de turmas e currículos são coletados de páginas públicas do CAGR/UFSC e distribuídos como snapshots estáticos.

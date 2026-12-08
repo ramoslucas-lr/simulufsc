@@ -58,6 +58,8 @@
 
   const STORAGE_KEY = 'cagrufsc_state_v1';
   const PROFILE_KEY = 'cagrufsc_profile_v1';
+  const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const assetUrl = (path: string) => `${BASE_PATH}${path.startsWith('/') ? path : `/${path}`}`;
 
   let { manifest }: Props = $props();
 
@@ -309,7 +311,7 @@
     catalogLoading = true;
     catalogError = '';
 
-    fetch(entry.file)
+    fetch(assetUrl(entry.file))
       .then((res) => {
         if (!res.ok) throw new Error(`Erro HTTP ${res.status}`);
         return res.json() as Promise<CatalogData>;
@@ -437,7 +439,7 @@
 
   async function loadCurriculaIndex() {
     try {
-      const res = await fetch('/data/curricula/index.json');
+      const res = await fetch(assetUrl('/data/curricula/index.json'));
       if (!res.ok) return;
       const data = (await res.json()) as CurriculumIndex;
       curriculaIndex = data.curricula;
@@ -459,7 +461,7 @@
 
     const entry = resolveCurriculumEntry(idOrCourseId);
     const canonicalId = entry?.id ?? idOrCourseId;
-    const url = entry?.file ?? `/data/curricula/${encodeURIComponent(canonicalId)}.json`;
+    const url = assetUrl(entry?.file ?? `/data/curricula/${encodeURIComponent(canonicalId)}.json`);
     savedCourseId = canonicalId;
     loadingCurriculum = true;
     persistProfile();

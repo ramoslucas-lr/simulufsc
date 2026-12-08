@@ -1,40 +1,30 @@
-# Guia de Hospedagem Custo Zero (Código Fechado) — `cagrufsc`
+# Deploy no GitHub Pages — `cagrufsc`
 
-## Por que Cloudflare Pages (US$ 0/mês)
+O site é 100% estático (`dist/`), publicado em **https://ramoslucas-lr.github.io/cagrufsc/** pelo workflow [`.github/workflows/sync-and-deploy.yml`](./.github/workflows/sync-and-deploy.yml).
 
-Como o `cagrufsc` gera **100% de arquivos estáticos** (`dist/`), não há custo de servidor nem banco de dados. Comparativo entre opções gratuitas para **repositório privado + uso comercial com Google AdSense**:
+## Como funciona
 
-| Plataforma (Plano Gratuito) | Repositório Privado? | Permite Anúncios / Uso Comercial? | Tráfego / Banda Mensal | Observação |
-| :--- | :--- | :--- | :--- | :--- |
-| **Cloudflare Pages Free** | ✅ Sim | ✅ **Sim** | **Ilimitado** (assets estáticos) | Melhor opção: zero risco de conta suspensa por anúncios ou pico de tráfego na matrícula. |
-| Netlify Free | ✅ Sim | ✅ Sim | ~100 GB (baseado em créditos) | Suspende o site até o fim do mês se estourar a cota de créditos. |
-| Vercel Hobby | ✅ Sim | ❌ **Proibido** (exige Pro US$ 20/mês) | 100 GB | Termos proíbem monetização/anúncios no plano gratuito. |
-| GitHub Pages Free | ❌ Exige repo público (ou plano pago) | — | 100 GB (soft) | Expõe o código-fonte no plano gratuito. |
+1. **Push na `main`**, agendamento (2x/dia) ou execução manual (`workflow_dispatch`) dispara o workflow.
+2. O workflow instala dependências, roda testes e typecheck, e gera o build com `pnpm build`.
+3. `dist/` é enviado como artifact e publicado pelo `actions/deploy-pages`.
 
----
+Como é um *project site*, o build usa `BASE_PATH=/cagrufsc` e `SITE_URL=https://ramoslucas-lr.github.io` (derivados do repositório no workflow). Localmente o padrão já é esse; para servir na raiz use:
 
-## Passo a passo para publicar em 5 minutos
+```bash
+BASE_PATH=/ SITE_URL=https://exemplo.com pnpm build
+```
 
-### 1. Subir em repositório privado no GitHub
-Crie um repositório privado no GitHub (ex.: `seu-usuario/cagrufsc`) e faça push desta pasta.
+## Configuração única no GitHub
 
-### 2. Criar projeto no Cloudflare Pages
-1. Acesse o painel da **Cloudflare → Workers & Pages → Create → Pages**.
-2. Conecte seu repositório privado do GitHub (ou crie o projeto `cagrufsc` para receber deploy via GitHub Actions).
-3. Configuração de build:
-   - **Build command:** `pnpm build`
-   - **Build output directory:** `dist`
-4. Em **Settings → Environment variables**, adicione (opcional, quando ativar AdSense):
-   - `PUBLIC_ADSENSE_CLIENT` (`ca-pub-...`)
-   - `PUBLIC_ADSENSE_SLOT_BANNER`
-   - `PUBLIC_ADSENSE_SLOT_RECTANGLE`
+1. **Settings → Pages → Build and deployment → Source:** `GitHub Actions`
+   (não use "Deploy from a branch"; o build Jekyll quebra com arquivos `.astro`).
+2. **Settings → Actions → General → Workflow permissions:** permita leitura/escrita (o deploy usa `pages: write` + `id-token: write`, já declarados no workflow).
+3. Opcional (AdSense): cadastre os secrets `PUBLIC_ADSENSE_CLIENT`, `PUBLIC_ADSENSE_SLOT_BANNER` e `PUBLIC_ADSENSE_SLOT_RECTANGLE`.
 
-### 3. Automação de coleta + deploy (`.github/workflows/sync-and-deploy.yml`)
-O workflow já incluído atualiza os horários do CAGR automaticamente 2x/dia e publica `dist/` na Cloudflare Pages sem expor seu código-fonte. Basta cadastrar nos **Secrets** do repositório privado no GitHub:
-- `CLOUDFLARE_API_TOKEN` (permissão *Cloudflare Pages: Edit*)
-- `CLOUDFLARE_ACCOUNT_ID`
-- (Opcional) `PUBLIC_ADSENSE_CLIENT`, `PUBLIC_ADSENSE_SLOT_BANNER`, `PUBLIC_ADSENSE_SLOT_RECTANGLE`
+## Domínio próprio (opcional)
 
-### 4. Domínio e AdSense
-- Aponte um domínio `.com.br` (Registro.br, ~R$ 40/ano) ou use o subdomínio gratuito `cagrufsc.pages.dev`.
-- Antes de solicitar revisão no Google AdSense, atualize `public/ads.txt` com seu `pub-*`.
+Em **Settings → Pages → Custom domain** adicione o domínio (ex.: `cagrufsc.com.br`) e crie um arquivo `CNAME`. Nesse caso o build precisa ir para a raiz do domínio: ajuste o passo *Configure base path* do workflow para `BASE_PATH=/` e `SITE_URL=https://seudominio.com.br`.
+
+## Plano gratuito e uso comercial
+
+O repositório é público e o GitHub Pages Free serve o site com 100 GB/mês (soft limit) — suficiente para o volume do `cagrufsc`. O código-fonte publicado está sob a [PolyForm Noncommercial](./LICENSE), que proíbe cópias comerciais, então expor o código não libera terceiros a monetizar o projeto.
