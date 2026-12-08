@@ -83,7 +83,7 @@ describe('calendar-export', () => {
     expect(ics).toContain('DTSTART;TZID=America/Sao_Paulo:20270302T091000\r\n');
     expect(ics).toContain('DTEND;TZID=America/Sao_Paulo:20270302T115000\r\n');
     expect(ics).toContain('RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20270710T025959Z\r\n');
-    expect(ics).toContain('SUMMARY:INE5404 — Programação Orientada\\, Objetos II (T02208A)\r\n');
+    expect(ics).toContain('SUMMARY:INE5404 — Programação Orientada\\, Objetos II (02208A)\r\n');
     expect(ics).toContain('Prof. Teste\\; Com Vírgula\\, Silva');
     expect(ics).toContain('LOCATION:CTC-LIICT3\r\n');
   });

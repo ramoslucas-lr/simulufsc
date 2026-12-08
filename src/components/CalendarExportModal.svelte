@@ -161,7 +161,7 @@
                 <div class="link-info">
                   <div class="link-title">
                     <strong class="tabular">{item.courseCode}</strong>
-                    <span>{item.courseName} (T{item.classId})</span>
+                    <span>{item.courseName} ({item.classId})</span>
                   </div>
                   <div class="link-meta tabular">
                     {item.summaryLabel}{item.room ? ` · ${item.room}` : ''}

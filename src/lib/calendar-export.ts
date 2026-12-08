@@ -175,7 +175,7 @@ export function buildScheduleIcs({
       if (!byDay || !startSlot || !endSlot) continue;
 
       const firstDate = firstOccurrenceCompactDate(startDate, m.day);
-      const summary = `${group.courseCode} — ${courseName} (T${cls.id})`;
+      const summary = `${group.courseCode} — ${courseName} (${cls.id})`;
       const description = [
         `Disciplina: ${group.courseCode} - ${courseName}`,
         `Turma: ${cls.id}`,
@@ -268,7 +268,7 @@ export function buildGoogleCalendarLinks({
 
       const url = new URL('https://calendar.google.com/calendar/render');
       url.searchParams.set('action', 'TEMPLATE');
-      url.searchParams.set('text', `${group.courseCode} — ${courseName} (T${cls.id})`);
+      url.searchParams.set('text', `${group.courseCode} — ${courseName} (${cls.id})`);
       url.searchParams.set(
         'dates',
         `${firstDate}T${formatSlotCompactTime(startSlot.start)}/${firstDate}T${formatSlotCompactTime(endSlot.end)}`

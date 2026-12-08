@@ -257,7 +257,7 @@
               <span class="cb-name-line">{item.courseName}</span>
             {/if}
             <span class="cb-sub-meta">
-              <span class="cb-turma tabular">T{item.group.primaryClass.id}</span>
+              <span class="cb-turma tabular">{item.group.primaryClass.id}</span>
               {#if extraCount > 0}
                 <span class="cb-eq">+{extraCount}</span>
               {/if}
@@ -280,7 +280,7 @@
               onclick={() => onInspectBlock(item.group)}
             >
               <span class="cm-code tabular">{item.group.courseCode}</span>
-              <span class="cm-turma tabular">T{item.group.primaryClass.id}</span>
+              <span class="cm-turma tabular">{item.group.primaryClass.id}</span>
             </button>
           {/each}
         </div>

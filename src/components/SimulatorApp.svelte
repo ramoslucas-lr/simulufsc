@@ -1140,7 +1140,7 @@
                     title="Turma fixada — clique para voltar ao modo automático"
                     onclick={() => pinClass(pref.code, null)}
                   >
-                    T{pref.pinnedClassId} ×
+                    {pref.pinnedClassId} ×
                   </button>
                 {/if}
 
@@ -1207,7 +1207,7 @@
                           }}
                         >
                           <span class="tp-top">
-                            <span class="t-id tabular">T{cls.id}</span>
+                            <span class="t-id tabular">{cls.id}</span>
                             <span class="t-sched">{formatClassMeetingsShort(cls)}</span>
                             <span class="t-seats" class:t-seats--ok={!cls.cancelled && cls.seatsOpen > 0}>
                               {#if cls.cancelled}
@@ -1220,7 +1220,7 @@
                             </span>
                           </span>
                           {#if cls.professors.length > 0}
-                            <span class="tp-prof">{cls.professors[0]}</span>
+                            <span class="tp-prof">{cls.professors.join(' · ')}</span>
                           {/if}
                         </button>
 
@@ -2192,9 +2192,8 @@
   .tp-prof {
     font-size: var(--text-xs);
     color: var(--text-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    line-height: 1.35;
   }
 
   .turma-ignore-btn {
