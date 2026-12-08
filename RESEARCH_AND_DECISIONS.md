@@ -1,6 +1,6 @@
 # RESEARCH_AND_DECISIONS — `simulufsc`
 
-> **Projeto:** `simulufsc` — Simulador e Combinador de Grades Horárias para a UFSC (Clean-Room, Proprietário)
+> **Projeto:** `simulufsc` — Simulador e Combinador de Grades Horárias para a UFSC (Clean-Room, Open Source)
 > **Data da Pesquisa:** 07/12/2026
 > **Aviso:** Ferramenta independente, sem vínculo com a UFSC nem com projetos anteriores. Não efetiva matrícula oficial.
 
