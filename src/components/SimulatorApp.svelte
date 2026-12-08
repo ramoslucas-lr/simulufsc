@@ -56,8 +56,8 @@
     completedCodes: string[];
   }
 
-  const STORAGE_KEY = 'cagrufsc_state_v1';
-  const PROFILE_KEY = 'cagrufsc_profile_v1';
+  const STORAGE_KEY = 'simulufsc_state_v1';
+  const PROFILE_KEY = 'simulufsc_profile_v1';
   const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
   const assetUrl = (path: string) => `${BASE_PATH}${path.startsWith('/') ? path : `/${path}`}`;
 

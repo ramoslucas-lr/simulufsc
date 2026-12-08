@@ -29,7 +29,7 @@ const adsenseAccount = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '';
     <script is:inline>
       (() => {
         try {
-          const saved = localStorage.getItem('cagrufsc_theme_v1');
+          const saved = localStorage.getItem('simulufsc_theme_v1');
           if (saved === 'light' || saved === 'dark') {
             document.documentElement.setAttribute('data-theme', saved);
           }
@@ -48,7 +48,7 @@ const adsenseAccount = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '';
           href={withBase('/')}
           class="brand-link"
           aria-current={currentPath === '/' ? 'page' : undefined}
-          aria-label="cagrufsc — página inicial"
+          aria-label="simulufsc — página inicial"
         >
           <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true">
             <rect width="32" height="32" rx="7" fill="var(--accent)" />
@@ -57,7 +57,7 @@ const adsenseAccount = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '';
             <rect x="17" y="15" width="8" height="9" rx="2" fill="#ffffff" />
             <rect x="7" y="18" width="8" height="6" rx="1.5" fill="#ffffff" opacity="0.72" />
           </svg>
-          <span>cagrufsc</span>
+          <span>simulufsc</span>
         </a>
 
         <div class="header-right">
@@ -100,7 +100,7 @@ const adsenseAccount = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '';
     <footer class="site-footer">
       <div class="site-footer-inner">
         <p>
-          <strong>cagrufsc</strong> · Ferramenta independente de simulação de horários — sem vínculo com a UFSC e não efetiva matrícula.
+          <strong>simulufsc</strong> · Ferramenta independente de simulação de horários — sem vínculo com a UFSC e não efetiva matrícula.
         </p>
         <div class="footer-links">
           <PixDonate />
@@ -115,7 +115,7 @@ const adsenseAccount = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '';
       <div class="help-panel">
         <header class="help-header">
           <div>
-            <h2 id="help-dialog-title">Guia rápido do cagrufsc</h2>
+            <h2 id="help-dialog-title">Guia rápido do simulufsc</h2>
             <p class="help-subtitle">Ferramenta independente — os dados ficam salvos apenas no seu navegador.</p>
           </div>
           <button type="button" id="help-close" class="help-close-btn" aria-label="Fechar ajuda">
@@ -158,7 +158,7 @@ const adsenseAccount = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '';
 
     <script is:inline>
       (() => {
-        const KEY = 'cagrufsc_theme_v1';
+        const KEY = 'simulufsc_theme_v1';
         const btn = document.getElementById('theme-toggle');
         const label = document.getElementById('theme-label');
         if (btn && label) {

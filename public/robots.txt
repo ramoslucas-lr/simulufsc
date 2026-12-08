@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cagrufsc.site/sitemap-index.xml
+Sitemap: https://simulufsc.site/sitemap-index.xml

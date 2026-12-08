@@ -145,7 +145,7 @@ export function buildScheduleIcs({
   const lines: string[] = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//cagrufsc//Simulador de Grade Horaria UFSC//PT',
+    'PRODID:-//simulufsc//Simulador de Grade Horaria UFSC//PT',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     `X-WR-CALNAME:${escapeIcsText(`Grade UFSC ${semesterFormatted}`)}`,
@@ -180,12 +180,12 @@ export function buildScheduleIcs({
         `Disciplina: ${group.courseCode} - ${courseName}`,
         `Turma: ${cls.id}`,
         `Docente: ${profText}`,
-        `Gerado por cagrufsc (${semesterFormatted})`,
+        `Gerado por simulufsc (${semesterFormatted})`,
       ].join('\n');
 
       lines.push(
         'BEGIN:VEVENT',
-        `UID:${semester}-${group.courseCode}-${cls.id}-${idx}-${firstDate}@cagrufsc`,
+        `UID:${semester}-${group.courseCode}-${cls.id}-${idx}-${firstDate}@simulufsc`,
         `DTSTAMP:${dtStamp}`,
         `DTSTART;TZID=America/Sao_Paulo:${firstDate}T${formatSlotCompactTime(startSlot.start)}`,
         `DTEND;TZID=America/Sao_Paulo:${firstDate}T${formatSlotCompactTime(endSlot.end)}`,

@@ -8,7 +8,7 @@ import {
 const CAGR_INDEX_URL =
   'https://cagr.sistemas.ufsc.br/modules/comunidade/cadastroTurmas/index.xhtml';
 const CAGR_ORIGIN = 'https://cagr.sistemas.ufsc.br';
-const USER_AGENT = 'cagrufsc-collector/1.0 (+https://cagrufsc.local; polite-scheduled-sync)';
+const USER_AGENT = 'simulufsc-collector/1.0 (+https://simulufsc.site; polite-scheduled-sync)';
 
 export interface CollectQueryOptions {
   semester: string;

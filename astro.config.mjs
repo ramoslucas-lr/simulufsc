@@ -2,8 +2,8 @@ import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
 import sitemap from '@astrojs/sitemap';
 
-const site = process.env.SITE_URL ?? 'https://ramoslucas-lr.github.io';
-const base = process.env.BASE_PATH ?? '/cagrufsc';
+const site = process.env.SITE_URL ?? 'https://simulufsc.site';
+const base = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({
   site,

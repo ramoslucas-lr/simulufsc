@@ -5,7 +5,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
 <div id="consent-bar" class="consent-bar" role="region" aria-label="Preferências de privacidade e anúncios" hidden>
   <div class="consent-inner">
     <p class="consent-text">
-      Usamos armazenamento local para salvar sua grade e cookies opcionais para exibir anúncios que mantêm o <strong>cagrufsc</strong> gratuito.
+      Usamos armazenamento local para salvar sua grade e cookies opcionais para exibir anúncios que mantêm o <strong>simulufsc</strong> gratuito.
       <a href={`${basePath}/privacidade`}>Política de Privacidade</a>
     </p>
     <div class="consent-actions">
@@ -89,7 +89,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 <script is:inline>
   (() => {
-    const KEY = 'cagrufsc_consent_v1';
+    const KEY = 'simulufsc_consent_v1';
     const bar = document.getElementById('consent-bar');
     if (!bar) return;
 
@@ -101,7 +101,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
     function save(val) {
       localStorage.setItem(KEY, val);
       bar.hidden = true;
-      window.dispatchEvent(new CustomEvent('cagrufsc:consent-updated', { detail: val }));
+      window.dispatchEvent(new CustomEvent('simulufsc:consent-updated', { detail: val }));
     }
 
     document.getElementById('consent-accept')?.addEventListener('click', () => save('accepted'));

@@ -12,7 +12,7 @@ const CAGR_INDEX_URL =
   'https://cagr.sistemas.ufsc.br/modules/comunidade/cadastroTurmas/index.xhtml';
 const CAGR_TREE_URL = 'https://cagr.sistemas.ufsc.br/arvore.xhtml';
 const CAGR_CURRICULUM_URL = 'https://cagr.sistemas.ufsc.br/relatorios/curriculoCurso';
-const USER_AGENT = 'cagrufsc-curriculum-sync/1.0 (+https://cagrufsc.local)';
+const USER_AGENT = 'simulufsc-curriculum-sync/1.0 (+https://simulufsc.site)';
 
 function sleep(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, ms));
@@ -261,7 +261,7 @@ async function main(): Promise<void> {
   const outDir = resolve('public/data/curricula');
   await mkdir(outDir, { recursive: true });
 
-  const tmpPdfPath = `/tmp/cagrufsc-curr-${process.pid}.pdf`;
+  const tmpPdfPath = `/tmp/simulufsc-curr-${process.pid}.pdf`;
   const entries: CurriculumIndexEntry[] = [];
 
   console.log(`Baixando e analisando ${targets.length} currículos oficiais da UFSC...`);

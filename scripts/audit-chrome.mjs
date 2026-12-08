@@ -161,7 +161,7 @@ async function main() {
 
   const { server, port } = await startStaticServer();
   const baseUrl = `http://127.0.0.1:${port}`;
-  const userDataDir = `/tmp/cagrufsc-chrome-${process.pid}`;
+  const userDataDir = `/tmp/simulufsc-chrome-${process.pid}`;
   await mkdir(userDataDir, { recursive: true });
 
   const chrome = spawn(

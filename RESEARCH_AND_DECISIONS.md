@@ -1,6 +1,6 @@
-# RESEARCH_AND_DECISIONS — `cagrufsc`
+# RESEARCH_AND_DECISIONS — `simulufsc`
 
-> **Projeto:** `cagrufsc` — Simulador e Combinador de Grades Horárias para a UFSC (Clean-Room, Proprietário)
+> **Projeto:** `simulufsc` — Simulador e Combinador de Grades Horárias para a UFSC (Clean-Room, Proprietário)
 > **Data da Pesquisa:** 07/12/2026
 > **Aviso:** Ferramenta independente, sem vínculo com a UFSC nem com projetos anteriores. Não efetiva matrícula oficial.
 
@@ -70,7 +70,7 @@ Colunas extraídas diretamente do `<thead>` / `<tbody>`:
 ## Eixo 2 — Pesquisa de Stack Web Moderna e Performance
 
 ### 2.1 Comparativo Técnico (js-framework-benchmark e Bundle Sizes 2025/2026)
-| Opção | Arquitetura | Runtime Base (gzip) | Payload Típico | VDOM? | Adequação ao `cagrufsc` |
+| Opção | Arquitetura | Runtime Base (gzip) | Payload Típico | VDOM? | Adequação ao `simulufsc` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Astro 5 + Svelte 5 (Runes)** | SSG 0 KB JS + Island reativa fina | ~2–4 KB (Svelte 5) | ~8–12 KB | Não | **Ótima:** 0 KB JS nas páginas editoriais/anúncio; UI interativa compilada sem VDOM. |
 | SolidJS (SPA ou Astro Island) | Signals finos + JSX | ~7–8 KB | ~10–14 KB | Não | Muito rápida, mas floor de runtime maior e ecossistema Astro/Svelte mais enxuto. |
@@ -99,7 +99,7 @@ Colunas extraídas diretamente do `<thead>` / `<tbody>`:
 3. **Notion Calendar / Cal.com:** matriz temporal limpa de alta legibilidade, eixo horário tabular alinhado, blocos sem poluição visual.
 4. **Dieter Rams / Braun:** *"Less, but better"* — todo pixel deve ter função prática.
 
-### 3.2 Diretrizes Visuais Concretas (`cagrufsc`)
+### 3.2 Diretrizes Visuais Concretas (`simulufsc`)
 - **Tipografia:** pilha nativa de sistema neo-grotesca (`system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`) + monoespaçada para códigos de disciplina, horários e contadores (`ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, monospace`), com `font-variant-numeric: tabular-nums` — **0 KB de payload de webfonts** e zero FOIT/CLS.
 - **Geometria e Superfícies:** cantos retos/técnicos (`0px` nas células da grade, `2px` em controles), divisórias `1px solid`, zero sombras decorativas (`box-shadow: none` exceto foco/modais nativos).
 - **Cor e Temas (Light & Dark automáticos + alternância manual):**
