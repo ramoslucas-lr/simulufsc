@@ -64,12 +64,18 @@ jobs:
       - name: Run automated tests & typecheck
         run: pnpm test && pnpm typecheck
 
-      - name: Configure base path for project site
+      - name: Configure site URL and base path
+        env:
+          SITE_URL_VAR: ${{ vars.SITE_URL }}
+          BASE_PATH_VAR: ${{ vars.BASE_PATH }}
         run: |
           owner="${GITHUB_REPOSITORY_OWNER,,}"
           repo="${GITHUB_REPOSITORY#*/}"
-          echo "SITE_URL=https://${owner}.github.io" >> "$GITHUB_ENV"
-          echo "BASE_PATH=/${repo}" >> "$GITHUB_ENV"
+          site="${SITE_URL_VAR:-https://${owner}.github.io}"
+          base="${BASE_PATH_VAR:-/${repo}}"
+          if [ "$base" != "/" ]; then base="${base%/}"; fi
+          echo "SITE_URL=${site}" >> "$GITHUB_ENV"
+          echo "BASE_PATH=${base}" >> "$GITHUB_ENV"
 
       - name: Build static bundle
         env:
