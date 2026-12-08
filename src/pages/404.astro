@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout
+  title="Página não encontrada — cagrufsc"
+  description="A página que você procurou não existe ou foi movida."
+  currentPath="/404"
+>
+  <section class="not-found">
+    <p class="not-found-code">404</p>
+    <h1>Página não encontrada</h1>
+    <p class="not-found-text">
+      O endereço acessado não existe ou foi movido. Volte ao simulador para buscar disciplinas e montar sua grade.
+    </p>
+    <a class="not-found-link" href={`${basePath}/`}>Ir para o simulador</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-inline-size: 40rem;
+    margin-inline: auto;
+    padding: 4rem 1.25rem;
+    text-align: center;
+  }
+
+  .not-found-code {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-block-end: 0.5rem;
+  }
+
+  .not-found h1 {
+    font-size: 1.5rem;
+    margin-block-end: 0.75rem;
+  }
+
+  .not-found-text {
+    color: var(--text-muted);
+    margin-block-end: 1.5rem;
+  }
+
+  .not-found-link {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--radius-md);
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .not-found-link:hover {
+    background: var(--accent-hover);
+  }
+</style>

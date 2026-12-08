@@ -16,6 +16,7 @@
     "bench": "tsx scripts/benchmark.ts"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "@astrojs/svelte": "^7.0.0",
     "astro": "^5.0.0",
     "svelte": "^5.0.0"
