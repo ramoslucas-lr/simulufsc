@@ -1243,8 +1243,16 @@
         </div>
       {/if}
       <div class="bar-actions">
-        {#if currentCombo && currentCombo.groups.length > 0}
-          <button type="button" class="quiet-btn gcal-btn" onclick={() => (calendarExportOpen = true)}>
+        {#if selectedPrefs.length > 0}
+          <button
+            type="button"
+            class="quiet-btn gcal-btn"
+            disabled={!currentCombo || currentCombo.groups.length === 0}
+            title={currentCombo && currentCombo.groups.length > 0
+              ? 'Exportar a grade atual para o Google Agenda'
+              : 'Monte uma grade sem conflitos para exportar para o Google Agenda'}
+            onclick={() => (calendarExportOpen = true)}
+          >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="4" width="18" height="18" rx="2" />
               <path d="M16 2v4M8 2v4M3 10h18" />
@@ -2251,6 +2259,16 @@
   .quiet-btn:hover {
     background: var(--bg-subtle);
     color: var(--text-main);
+  }
+
+  .quiet-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .quiet-btn:disabled:hover {
+    background: transparent;
+    color: var(--text-muted);
   }
 
   .quiet-btn--danger:hover {
