@@ -53,7 +53,7 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           SEM="${{ github.event.inputs.semester || '20271' }}"
-          pnpm collect --semester "$SEM" --campus FLO,JOI,CBS,ARA,BLN --delay-ms 400
+          pnpm collect --semester "$SEM" --campus FLO,JOI,CBS,ARA,BLN,EAD --delay-ms 400
 
       - name: Sync official curricula (optional manual trigger)
         if: github.event_name == 'workflow_dispatch' && inputs.sync_curricula == true
