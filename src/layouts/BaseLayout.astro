@@ -2,7 +2,7 @@
 import '@styles/tokens.css';
 import '@styles/global.css';
 import ConsentBar from '@components/ConsentBar.astro';
-import BuyMeACoffee from '@components/BuyMeACoffee.astro';
+import PixDonate from '@components/PixDonate.astro';
 
 interface Props {
   title: string;
@@ -103,7 +103,7 @@ const adsenseAccount = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '';
           <strong>cagrufsc</strong> · Ferramenta independente de simulação de horários — sem vínculo com a UFSC e não efetiva matrícula.
         </p>
         <div class="footer-links">
-          <BuyMeACoffee />
+          <PixDonate />
           <a href={withBase('/sobre')}>Sobre</a>
           <a href={withBase('/privacidade')}>Privacidade</a>
           <a href={withBase('/termos')}>Termos</a>

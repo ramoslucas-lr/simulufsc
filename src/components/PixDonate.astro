@@ -1,0 +1,323 @@
+---
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pixKey = '424dcd7e-95f0-4529-8c6b-6dbf17405220';
+const pixPayload =
+  '00020126580014BR.GOV.BCB.PIX0136424dcd7e-95f0-4529-8c6b-6dbf174052205204000053039865802BR5922LUCAS DOS SANTOS RAMOS6009SAO PAULO622605224q4hIL2M4eNOJxyY1ta2sw6304E14B';
+---
+
+<div class="pix-donate">
+  <button type="button" class="pix-trigger" data-pix-open>
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3l4.2 4.2L20.4 11.4a0.85 0.85 0 0 1 0 1.2l-4.2 4.2L12 21l-4.2-4.2L3.6 12.6a0.85 0.85 0 0 1 0-1.2l4.2-4.2z" />
+      <path d="M12 7.2 16.8 12 12 16.8 7.2 12z" />
+    </svg>
+    <span>Apoie via Pix</span>
+  </button>
+
+  <dialog class="pix-dialog" id="pix-dialog" aria-labelledby="pix-title">
+    <div class="pix-panel">
+      <header class="pix-header">
+        <div>
+          <h2 id="pix-title">Apoie o cagrufsc via Pix</h2>
+          <p class="pix-subtitle">Doação única, direta e sem taxas. O QR Code já vem com o valor em aberto.</p>
+        </div>
+        <button type="button" class="pix-close" data-pix-close aria-label="Fechar Pix">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="pix-body">
+        <img
+          class="pix-qr"
+          src={`${basePath}/pix-qr.png`}
+          width="220"
+          height="220"
+          alt="QR Code Pix de doação para o cagrufsc"
+          loading="lazy"
+        />
+
+        <div class="pix-field">
+          <span class="pix-label">Chave Pix (aleatória)</span>
+          <code class="pix-value" data-pix-key>{pixKey}</code>
+        </div>
+
+        <div class="pix-actions">
+          <button type="button" class="pix-copy-btn pix-copy-btn--primary" data-pix-copy="key">
+            Copiar chave Pix
+          </button>
+          <button type="button" class="pix-copy-btn" data-pix-copy="payload">
+            Copiar código Pix (copia e cola)
+          </button>
+        </div>
+
+        <details class="pix-payload">
+          <summary>Ver código Pix (copia e cola)</summary>
+          <code class="pix-payload-code" data-pix-payload>{pixPayload}</code>
+        </details>
+
+        <p class="pix-feedback" role="status" aria-live="polite" data-pix-feedback></p>
+
+        <p class="pix-hint">
+          No app do banco, escolha Pix &rarr; Ler QR Code ou Pix Copia e Cola. A doação vai direto para
+          <strong>Lucas dos Santos Ramos</strong>.
+        </p>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<style>
+  .pix-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.1rem 0.6rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--accent-subtle);
+    color: var(--accent);
+    font-size: inherit;
+    font-weight: 600;
+    line-height: 1.6;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .pix-trigger:hover,
+  .pix-trigger:focus-visible {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .pix-trigger svg {
+    flex-shrink: 0;
+  }
+
+  .pix-dialog {
+    width: min(24rem, calc(100dvw - 2rem));
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    color: var(--text-main);
+    box-shadow: var(--shadow-popover);
+  }
+
+  .pix-dialog::backdrop {
+    background: rgb(0 0 0 / 0.45);
+  }
+
+  .pix-panel {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .pix-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .pix-header h2 {
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  .pix-subtitle {
+    margin-block-start: 0.2rem;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .pix-close {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    inline-size: 28px;
+    block-size: 28px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+  }
+
+  .pix-close:hover {
+    background: var(--bg-hover);
+    color: var(--text-main);
+  }
+
+  .pix-body {
+    display: grid;
+    gap: 0.7rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .pix-qr {
+    inline-size: 220px;
+    block-size: 220px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    padding: 0.4rem;
+  }
+
+  .pix-field {
+    inline-size: 100%;
+    display: grid;
+    gap: 0.2rem;
+    text-align: start;
+  }
+
+  .pix-label {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .pix-value {
+    font-size: var(--text-xs);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.35rem 0.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  .pix-actions {
+    inline-size: 100%;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .pix-copy-btn {
+    min-block-size: 34px;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    color: var(--text-main);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .pix-copy-btn:hover {
+    background: var(--bg-hover);
+  }
+
+  .pix-copy-btn--primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .pix-copy-btn--primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .pix-payload {
+    inline-size: 100%;
+    text-align: start;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .pix-payload summary {
+    cursor: pointer;
+    padding-block: 0.15rem;
+  }
+
+  .pix-payload-code {
+    display: block;
+    margin-block-start: 0.35rem;
+    max-block-size: 6rem;
+    overflow: auto;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.35rem 0.5rem;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+
+  .pix-feedback {
+    min-block-size: 1rem;
+    font-size: var(--text-xs);
+    color: var(--ok);
+  }
+
+  .pix-hint {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+</style>
+
+<script is:inline define:vars={{ pixKey, pixPayload }}>
+  (() => {
+    const dialog = document.getElementById('pix-dialog');
+    if (!(dialog instanceof HTMLDialogElement)) return;
+
+    const feedback = dialog.querySelector('[data-pix-feedback]');
+    const trigger = document.querySelector('[data-pix-open]');
+    const closeBtn = dialog.querySelector('[data-pix-close]');
+
+    function open() {
+      if (!dialog.open) dialog.showModal();
+    }
+
+    function close() {
+      if (dialog.open) dialog.close();
+    }
+
+    trigger?.addEventListener('click', open);
+    closeBtn?.addEventListener('click', close);
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) close();
+    });
+
+    function setFeedback(text) {
+      if (!feedback) return;
+      feedback.textContent = text;
+      window.setTimeout(() => {
+        if (feedback.textContent === text) feedback.textContent = '';
+      }, 2500);
+    }
+
+    async function copy(text, successMessage) {
+      try {
+        await navigator.clipboard.writeText(text);
+        setFeedback(successMessage);
+      } catch {
+        setFeedback('Não foi possível copiar automaticamente. Abra "Ver código Pix" e copie manualmente.');
+      }
+    }
+
+    dialog.querySelectorAll('[data-pix-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const kind = btn.getAttribute('data-pix-copy');
+        if (kind === 'key') copy(pixKey, 'Chave Pix copiada!');
+        else copy(pixPayload, 'Código Pix copiado!');
+      });
+    });
+  })();
+</script>

@@ -20,7 +20,7 @@ BASE_PATH=/ SITE_URL=https://exemplo.com pnpm build
    (não use "Deploy from a branch"; o build Jekyll quebra com arquivos `.astro`).
 2. **Settings → Actions → General → Workflow permissions:** permita leitura/escrita (o deploy usa `pages: write` + `id-token: write`, já declarados no workflow).
 3. Opcional (AdSense): cadastre os secrets `PUBLIC_ADSENSE_CLIENT`, `PUBLIC_ADSENSE_SLOT_BANNER` e `PUBLIC_ADSENSE_SLOT_RECTANGLE`.
-4. Opcional (apoio): cadastre a variável `PUBLIC_BUYMEACOFFEE_URL` (Settings → Secrets and variables → Actions → Variables) com o link do Buy Me a Coffee, ex.: `https://buymeacoffee.com/seuusuario`. Sem ela, o botão não aparece.
+4. Apoio via Pix: já configurado no botão do rodapé (chave aleatória e QR em `public/pix-qr.png`), sem variáveis necessárias.
 
 ## Domínio próprio (opcional)
 
