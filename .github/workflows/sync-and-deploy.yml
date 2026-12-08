@@ -76,6 +76,7 @@ jobs:
           PUBLIC_ADSENSE_CLIENT: ${{ secrets.PUBLIC_ADSENSE_CLIENT }}
           PUBLIC_ADSENSE_SLOT_BANNER: ${{ secrets.PUBLIC_ADSENSE_SLOT_BANNER }}
           PUBLIC_ADSENSE_SLOT_RECTANGLE: ${{ secrets.PUBLIC_ADSENSE_SLOT_RECTANGLE }}
+          PUBLIC_BUYMEACOFFEE_URL: ${{ vars.PUBLIC_BUYMEACOFFEE_URL || secrets.PUBLIC_BUYMEACOFFEE_URL }}
         run: pnpm build
 
       - name: Setup Pages

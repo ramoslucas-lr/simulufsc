@@ -1,0 +1,66 @@
+---
+const raw = (import.meta.env.PUBLIC_BUYMEACOFFEE_URL ?? '').trim();
+const href = raw
+  ? /^https?:\/\//i.test(raw)
+    ? raw
+    : `https://buymeacoffee.com/${raw.replace(/^@/, '').replace(/\/+$/, '')}`
+  : '';
+const visible = href.length > 0;
+---
+
+{visible && (
+  <a
+    class="bmc-link"
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Apoie o cagrufsc com um café (Buy Me a Coffee)"
+  >
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+      <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+      <path d="M6 2v2M10 2v2M14 2v2" />
+    </svg>
+    <span>Buy me a coffee</span>
+  </a>
+)}
+
+<style>
+  .bmc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--accent-subtle);
+    color: var(--accent);
+    font-size: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .bmc-link:hover,
+  .bmc-link:focus-visible {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+    text-decoration: none;
+  }
+
+  .bmc-link svg {
+    flex-shrink: 0;
+  }
+</style>
