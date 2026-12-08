@@ -13,6 +13,7 @@ interface Props {
 const { title, description, currentPath = '/' } = Astro.props;
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
 const withBase = (path: string) => `${basePath}${path}`;
+const adsenseAccount = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '';
 ---
 
 <!doctype html>
@@ -23,6 +24,7 @@ const withBase = (path: string) => `${basePath}${path}`;
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    {adsenseAccount && <meta name="google-adsense-account" content={adsenseAccount} />}
     <title>{title}</title>
     <script is:inline>
       (() => {
