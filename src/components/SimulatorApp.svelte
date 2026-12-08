@@ -2062,6 +2062,7 @@
     box-shadow: var(--shadow-popover);
     padding: 0.6rem;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.45rem;
   }
 
@@ -2138,6 +2139,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
+    min-inline-size: 0;
     max-block-size: 230px;
     overflow-y: auto;
     padding-inline-end: 0.15rem;
@@ -2145,6 +2147,7 @@
 
   .turma-pick-row {
     flex-shrink: 0;
+    min-inline-size: 0;
     display: flex;
     align-items: stretch;
     border: 1px solid var(--border);
@@ -2179,6 +2182,7 @@
 
   .tp-top {
     display: grid;
+    min-inline-size: 0;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 0.4rem;
