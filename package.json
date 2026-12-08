@@ -1,0 +1,29 @@
+{
+  "name": "cagrufsc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulador de grade horária da UFSC — aplicação web clean-room de alta performance.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "typecheck": "astro check && tsc --noEmit",
+    "collect": "tsx pipeline/collect.ts",
+    "collect:curricula": "tsx pipeline/collect-curricula.ts",
+    "bench": "tsx scripts/benchmark.ts"
+  },
+  "dependencies": {
+    "@astrojs/svelte": "^7.0.0",
+    "astro": "^5.0.0",
+    "svelte": "^5.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

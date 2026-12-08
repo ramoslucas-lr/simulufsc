@@ -1,0 +1,93 @@
+---
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SimulatorApp from '@components/SimulatorApp.svelte';
+import AdSlot from '@components/AdSlot.astro';
+import type { CatalogManifest } from '@lib/schedule';
+
+let manifest: CatalogManifest = { updatedAt: '', datasets: [] };
+try {
+  const raw = await readFile(resolve('public/data/manifest.json'), 'utf8');
+  manifest = JSON.parse(raw) as CatalogManifest;
+} catch {
+  // Fallback
+}
+---
+
+<BaseLayout
+  title="cagrufsc — Simulador de Grade Horária UFSC"
+  description="Simulador de grade horária da UFSC rápido e limpo. Busque turmas do CAGR, bloqueie horários indisponíveis e compare combinações sem conflitos."
+  currentPath="/"
+>
+  <h1 class="visually-hidden">Simulador de Grade Horária UFSC — cagrufsc</h1>
+
+  <div class="home-stage">
+    <div class="home-sim-col">
+      <SimulatorApp client:load manifest={manifest} />
+    </div>
+
+    <aside class="home-ad-rail" aria-label="Publicidade lateral">
+      <AdSlot id="ad-home-side-rect" format="rectangle" />
+    </aside>
+  </div>
+
+  <section class="home-ad-band" aria-label="Publicidade">
+    <div class="home-ad-inner">
+      <AdSlot id="ad-home-bottom-banner" format="banner" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .home-stage {
+    max-inline-size: var(--container-max);
+    margin-inline: auto;
+    padding: 0.85rem 1.25rem 1rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .home-sim-col {
+    min-inline-size: 0;
+  }
+
+  .home-ad-rail {
+    position: sticky;
+    inset-block-start: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .home-ad-band {
+    padding: 0 1.25rem 1.5rem;
+  }
+
+  .home-ad-inner {
+    max-inline-size: var(--container-max);
+    margin-inline: auto;
+  }
+
+  @media (max-width: 1199px) {
+    .home-stage {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-ad-rail {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .home-stage {
+      padding: 0.65rem 0.75rem 0.85rem;
+    }
+
+    .home-ad-band {
+      padding: 0 0.75rem 1.25rem;
+    }
+  }
+</style>

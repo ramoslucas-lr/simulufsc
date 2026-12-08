@@ -1,0 +1,122 @@
+---
+interface Props {
+  id: string;
+  format: 'banner' | 'rectangle';
+  label?: string;
+}
+
+const { id, format, label = 'Publicidade' } = Astro.props;
+const adClient = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '';
+const adSlot = import.meta.env[`PUBLIC_ADSENSE_SLOT_${format.toUpperCase()}`] ?? '';
+const isConfigured = Boolean(adClient && adSlot);
+---
+
+<aside
+  id={id}
+  class:list={['ad-slot', `ad-slot--${format}`]}
+  aria-label={label}
+  data-ad-configured={isConfigured ? 'true' : 'false'}
+>
+  <span class="ad-slot-label">{label}</span>
+  {isConfigured ? (
+    <div class="ad-slot-mount">
+      <ins
+        class="adsbygoogle"
+        style="display:block"
+        data-ad-client={adClient}
+        data-ad-slot={adSlot}
+        data-ad-format={format === 'banner' ? 'horizontal' : 'rectangle'}
+        data-full-width-responsive="true"
+      ></ins>
+    </div>
+  ) : (
+    <div class="ad-slot-placeholder">
+      <span>
+        {format === 'banner' ? 'Espaço publicitário · Banner 728×90 / Responsivo' : 'Espaço publicitário · Bloco 300×250'}
+      </span>
+    </div>
+  )}
+</aside>
+
+<style>
+  .ad-slot {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.75rem;
+    contain: layout style;
+  }
+
+  .ad-slot--banner {
+    min-block-size: 112px;
+  }
+
+  .ad-slot--rectangle {
+    min-block-size: 274px;
+    max-inline-size: 300px;
+  }
+
+  .ad-slot-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--text-faint);
+    margin-block-end: 0.3rem;
+  }
+
+  .ad-slot-mount {
+    width: 100%;
+    min-block-size: 90px;
+  }
+
+  .ad-slot-placeholder {
+    width: 100%;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    color: var(--text-faint);
+    font-size: 0.78rem;
+    padding: 0.5rem;
+    text-align: center;
+  }
+</style>
+
+{isConfigured && (
+  <script is:inline define:vars={{ id, adClient }}>
+    (() => {
+      const STORAGE_KEY = 'cagrufsc_consent_v1';
+      function loadAdIfConsented() {
+        const consent = localStorage.getItem(STORAGE_KEY);
+        if (consent !== 'accepted') return;
+        const container = document.getElementById(id);
+        if (!container || container.dataset.adLoaded === 'true') return;
+        container.dataset.adLoaded = 'true';
+
+        if (!document.querySelector('script[data-cagrufsc-adsense]')) {
+          const s = document.createElement('script');
+          s.async = true;
+          s.defer = true;
+          s.dataset.cagrufscAdsense = '1';
+          s.crossOrigin = 'anonymous';
+          s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adClient)}`;
+          document.head.appendChild(s);
+        }
+        window.adsbygoogle = window.adsbygoogle || [];
+        window.adsbygoogle.push({});
+      }
+
+      if (document.readyState === 'complete') {
+        loadAdIfConsented();
+      } else {
+        window.addEventListener('load', loadAdIfConsented, { once: true });
+      }
+      window.addEventListener('cagrufsc:consent-updated', loadAdIfConsented);
+    })();
+  </script>
+)}

@@ -1,0 +1,2 @@
+# Configure seu identificador de publicador do Google AdSense antes de publicar em produção:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

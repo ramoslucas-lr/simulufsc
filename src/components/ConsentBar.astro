@@ -1,0 +1,106 @@
+<div id="consent-bar" class="consent-bar" role="region" aria-label="Preferências de privacidade e anúncios" hidden>
+  <div class="consent-inner">
+    <p class="consent-text">
+      Usamos armazenamento local para salvar sua grade e cookies opcionais para exibir anúncios que mantêm o <strong>cagrufsc</strong> gratuito.
+      <a href="/privacidade">Política de Privacidade</a>
+    </p>
+    <div class="consent-actions">
+      <button type="button" id="consent-essential" class="consent-btn consent-btn--ghost">
+        Apenas essenciais
+      </button>
+      <button type="button" id="consent-accept" class="consent-btn consent-btn--primary">
+        Aceitar anúncios
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .consent-bar {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: 40;
+    background: var(--bg-surface);
+    border-block-start: 1px solid var(--border-strong);
+    padding: 0.6rem 1rem;
+  }
+
+  .consent-bar[hidden] {
+    display: none;
+  }
+
+  .consent-inner {
+    max-inline-size: 1440px;
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+  }
+
+  .consent-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .consent-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .consent-btn {
+    min-block-size: 32px;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+  }
+
+  .consent-btn--ghost {
+    background: var(--bg-subtle);
+    color: var(--text-main);
+  }
+
+  .consent-btn--ghost:hover {
+    background: var(--bg-hover);
+  }
+
+  .consent-btn--primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .consent-btn--primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const KEY = 'cagrufsc_consent_v1';
+    const bar = document.getElementById('consent-bar');
+    if (!bar) return;
+
+    const current = localStorage.getItem(KEY);
+    if (!current) {
+      bar.hidden = false;
+    }
+
+    function save(val) {
+      localStorage.setItem(KEY, val);
+      bar.hidden = true;
+      window.dispatchEvent(new CustomEvent('cagrufsc:consent-updated', { detail: val }));
+    }
+
+    document.getElementById('consent-accept')?.addEventListener('click', () => save('accepted'));
+    document.getElementById('consent-essential')?.addEventListener('click', () => save('essential'));
+  })();
+</script>

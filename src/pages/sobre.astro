@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '@components/AdSlot.astro';
+---
+
+<BaseLayout
+  title="Sobre o cagrufsc | Simulador Independente"
+  description="Conheça a arquitetura, a independência institucional e a política de coleta responsável do simulador de grades cagrufsc."
+  currentPath="/sobre"
+>
+  <article class="page-container prose-stack">
+    <header class="editorial-header">
+      <p class="editorial-kicker">Transparência e Arquitetura</p>
+      <h1>Sobre o cagrufsc</h1>
+      <p class="editorial-lead">
+        Uma aplicação web proprietária, enxuta e construída do zero para ajudar estudantes da UFSC a planejar combinações de matrícula sem travamentos.
+      </p>
+    </header>
+
+    <section class="editorial-section">
+      <h2>Independência e aviso de matrícula</h2>
+      <p>
+        O <strong>cagrufsc</strong> é um projeto independente e não possui vínculo institucional, técnico ou comercial com a Universidade Federal de Santa Catarina (UFSC), com a SETIC ou com qualquer sistema oficial de gestão acadêmica.
+      </p>
+      <p style="margin-block-start: 0.65rem;">
+        <strong>Importante:</strong> simular horários no cagrufsc <strong>não realiza matrícula</strong>, não garante reserva de vagas e não substitui os prazos oficiais do CAGR. Sempre valide códigos de turma, pré-requisitos e saldo atualizado diretamente no portal acadêmico oficial antes de confirmar seus pedidos.
+      </p>
+    </section>
+
+    <section class="editorial-section">
+      <h2>Respeito aos servidores da UFSC</h2>
+      <p>
+        Quando você pesquisa disciplinas ou navega entre milhares de combinações de grade no cagrufsc, nenhuma requisição é enviada aos servidores da universidade. Todo o catálogo é coletado de forma isolada e espaçada por um pipeline agendado, validado e servido como arquivos estáticos diretamente no navegador.
+      </p>
+      <p style="margin-block-start: 0.65rem;">
+        O motor de combinação usa máscaras binárias de 84 bits em um <em>Web Worker</em> separado da interface, garantindo busca e cálculo instantâneos mesmo em celulares com poucos recursos.
+      </p>
+    </section>
+
+    <AdSlot id="ad-sobre-bottom" format="rectangle" />
+  </article>
+</BaseLayout>

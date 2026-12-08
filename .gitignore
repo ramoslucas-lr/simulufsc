@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+/tmp/
+*.tmp
+.DS_Store
